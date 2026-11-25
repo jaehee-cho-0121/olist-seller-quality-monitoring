@@ -1,0 +1,4 @@
+table_name,metric,sum_value
+customer_state,excess_late,-0.0
+route_group,excess_late,0.0
+route_group,excess_late_vs_dest,0.0

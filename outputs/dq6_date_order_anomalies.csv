@@ -1,0 +1,9 @@
+check_name,n_rows
+approved before purchase,0
+carrier handoff before purchase,166
+carrier handoff before approval,1359
+customer delivery before carrier handoff,23
+customer delivery before purchase,0
+estimated delivery before purchase,0
+status=delivered but no customer delivery date,8
+status<>delivered but has customer delivery date,6

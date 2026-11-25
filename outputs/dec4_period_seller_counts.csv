@@ -1,0 +1,5 @@
+split_option,n_front_orders,n_back_orders,n_sellers_front,n_sellers_back,n_both_1plus,n_both_5plus,n_both_10plus,n_both_20plus,n_new_in_back
+S1,44101,52978,1778,2366,1091,614,433,269,1275
+S2,57863,39216,2039,2188,1174,670,444,266,1014
+S3a,14335,29766,976,1477,675,353,233,143,802
+S3b,29766,40462,1477,2002,1051,570,387,236,951

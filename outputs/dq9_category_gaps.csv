@@ -1,0 +1,4 @@
+check_name,n_rows
+products with NULL category,610
+products whose category has no English translation,13
+distinct untranslated category names,2

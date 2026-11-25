@@ -1,0 +1,8 @@
+check_name,actual,expected,status
+evaluated sellers,337,337,OK
+flagged,66,66,OK
+TP,32,32,OK
+FP,34,34,OK
+sellers where Jul-Oct + Nov != stage-4 front counts,0,0,OK
+threshold x100 (rounded),104,104,OK
+sellers where excess != Jul-Oct part + nov_contrib (fixed rate),0,0,OK

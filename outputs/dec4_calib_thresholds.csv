@@ -1,0 +1,17 @@
+metric,top_q_pct,n_front_eligible,threshold,n_in_top_with_value_gt0
+cancel_rate,5,248,4.55,13
+cancel_rate,10,248,1.75,25
+cancel_rate,20,248,0.0,31
+cancel_rate,30,248,0.0,31
+low_rate,5,248,33.33,13
+low_rate,10,248,24.64,25
+low_rate,20,248,20.0,50
+low_rate,30,248,16.22,75
+ship_excess,5,248,6.11,13
+ship_excess,10,248,3.82,25
+ship_excess,20,248,1.04,50
+ship_excess,30,248,-0.09,72
+ship_rate,5,248,33.33,13
+ship_rate,10,248,23.53,25
+ship_rate,20,248,11.11,50
+ship_rate,30,248,7.41,75

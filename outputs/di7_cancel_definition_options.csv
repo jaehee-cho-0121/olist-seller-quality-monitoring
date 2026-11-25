@@ -1,0 +1,3 @@
+order_status,n_orders,n_attributable_to_seller,n_handed_to_carrier
+canceled,625,461,75
+unavailable,609,6,0

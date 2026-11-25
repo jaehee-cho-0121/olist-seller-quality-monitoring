@@ -1,0 +1,5 @@
+route_group,n_sellers,n_orders,n_delay_eligible,n_late,late_rate_pct,excess_late,n_expected_late_by_dest,excess_late_vs_dest,n_reviewed,avg_review_score,low_score_rate_pct
+1_SP_to_SP,1571,30916,30221,1423,4.71,-654.87,1377.2,45.8,30704,4.21,11.64
+2_SP_to_other,1576,37959,37020,3578,9.67,1032.66,3187.14,390.86,37642,4.0,16.43
+3_nonSP_same_state,665,3995,3883,135,3.48,-131.98,273.2,-138.2,3967,4.35,9.58
+4_nonSP_other_state,1195,24209,23646,1380,5.84,-245.8,1678.46,-298.46,24036,4.16,12.8

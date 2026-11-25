@@ -1,0 +1,5 @@
+period_tag,first_month,last_month,n_months,n_orders,late_pct,ship_late_pct,sp_ship_late_pct,nonsp_ship_late_pct,canceled_pct,avg_score,low_score_pct
+early_2017,2017-01,2017-02,2,2580,2.96,16.56,16.86,16.04,2.91,4.03,15.99
+normal,2017-03,2018-08,15,75029,4.53,5.01,4.87,5.36,1.12,4.16,12.82
+black_friday_2017,2017-11,2017-11,1,7544,12.4,8.37,9.09,6.57,1.6,3.91,18.77
+delivery_disruption_2018,2018-02,2018-03,2,13939,16.62,6.63,5.89,8.47,1.05,3.79,21.87

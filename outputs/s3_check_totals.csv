@@ -1,0 +1,21 @@
+check_name,actual,expected,status
+distribution: sum n_orders = delay-eligible orders,96019,96019,OK
+bins A: sum n_orders = delay-eligible orders (no gap/overlap),96019,96019,OK
+bins B: sum n_orders = delay-eligible orders (no gap/overlap),96019,96019,OK
+bins C: sum n_orders = delay-eligible orders (no gap/overlap),96019,96019,OK
+bins A: orders in late bins = is_late total,6529,6529,OK
+bins B: orders in late bins = is_late total,6529,6529,OK
+bins C: orders in late bins = is_late total,6529,6529,OK
+bins A: sum n_reviewed = reviewed eligible orders,95377,95377,OK
+bins B: sum n_reviewed = reviewed eligible orders,95377,95377,OK
+bins C: sum n_reviewed = reviewed eligible orders,95377,95377,OK
+customer_state: sum n_orders = v_orders_clean rows,99092,99092,OK
+customer_state: sum n_delay_eligible = v_orders_clean eligible,96019,96019,OK
+customer_state: sum n_late = v_orders_clean late,6529,6529,OK
+route: rows = v_seller_orders rows (no join duplication/loss),97079,97079,OK
+route: sum n_delay_eligible = v_seller_orders eligible,94770,94770,OK
+route: sum n_late = v_seller_orders late,6516,6516,OK
+route: SP groups (1+2) orders = stage-2 SP seller orders,68875,68875,OK
+route: SP groups (1+2) late = stage-2 SP late,5001,5001,OK
+route: missing customer_state,0,0,OK
+route: rows where delay_days <> actual_days - promised_days,0,0,OK

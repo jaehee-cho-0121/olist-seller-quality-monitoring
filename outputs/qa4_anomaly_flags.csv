@@ -1,0 +1,10 @@
+check_name,n_orders
+carrier_present (base),96102
+carrier < purchase,162
+carrier < approval,1326
+  of which same calendar day,664
+customer < carrier,0
+limit < purchase,0
+limit < approval,112
+carrier<purchase AND carrier<approval,162
+any of carrier<purchase / customer<carrier,162

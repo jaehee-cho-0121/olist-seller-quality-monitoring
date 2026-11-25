@@ -1,0 +1,11 @@
+view_name,check_name,actual,expected,status
+v_review_per_order,rows = distinct reviewed orders (raw),98673,98673,OK
+v_orders_clean,rows = raw orders purchased 2017-01 ~ 2018-08,99092,99092,OK
+v_orders_clean,distinct order_id = rows (no duplication),99092,99092,OK
+v_orders_clean,canceled = raw canceled + unavailable in period,1182,1182,OK
+v_orders_clean,reviewed orders = raw reviewed orders in period,98330,98330,OK
+v_seller_orders,rows = raw single-seller orders in period,97079,97079,OK
+v_seller_orders,distinct order_id = rows (one seller per order),97079,97079,OK
+v_items_clean,rows = raw order_items of orders in period,112279,112279,OK
+v_items_clean,"distinct (order_id, order_item_id) = rows",112279,112279,OK
+v_items_clean,unknown category = raw NULL-category items in period,1601,1601,OK

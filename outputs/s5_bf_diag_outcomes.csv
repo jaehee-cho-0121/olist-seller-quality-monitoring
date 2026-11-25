@@ -1,0 +1,9 @@
+seller_group,outcome,n_sellers,n_flagged_with_nov,n_stay_flagged,n_newly_flagged,stay_flagged_pct,nov_share_of_front_pct,nov_ship_late_pct,jul_oct_ship_late_pct,avg_front_excess,avg_excess_wo_nov,avg_nov_contrib
+SP,TP,24,24,14,0,58.33,31.37,36.64,8.72,10.59,2.84,8.55
+SP,FP,28,28,16,0,57.14,28.97,18.8,8.78,2.88,1.55,1.77
+SP,FN,18,0,0,1,,32.23,3.88,2.86,-1.88,-0.67,-0.41
+SP,TN,157,0,0,4,,32.53,2.07,1.32,-2.06,-0.98,-0.58
+non-SP,TP,8,8,5,0,62.5,37.88,36.03,18.39,8.87,4.02,5.22
+non-SP,FP,6,6,3,0,50.0,36.79,14.74,4.85,2.25,0.39,2.45
+non-SP,FN,9,0,0,1,,32.95,1.18,2.02,-2.04,-0.75,-0.78
+non-SP,TN,87,0,0,2,,31.25,1.39,1.4,-1.45,-0.65,-0.45

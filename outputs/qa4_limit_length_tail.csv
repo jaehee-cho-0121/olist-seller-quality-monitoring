@@ -1,0 +1,6 @@
+limit_length_band,n_orders,n_with_carrier,n_late_date
+0. limit before approval,112,112,7
+1. limit within 30 days,96760,95801,5469
+2. limit 31-60 days,197,183,16
+3. limit 61-365 days,7,4,0
+4. limit 366+ days,3,2,0

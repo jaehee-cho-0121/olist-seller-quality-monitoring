@@ -1,0 +1,3 @@
+order_type,n_orders,n_seller_order_pairs,n_late_orders,n_low_score_orders,n_canceled_or_unavail
+multiple sellers,1278,2622,13,598,1
+single seller,97388,97388,6521,13295,466

@@ -1,0 +1,15 @@
+# 원본 데이터와 DB 파일은 공개 저장소에 올리지 않는다 (용량 + 라이선스상 재배포 최소화)
+data/raw/
+archive.zip
+*.db
+*.db-journal
+
+# Python 캐시
+__pycache__/
+
+# 로컬 가상환경
+.venv/
+
+# 비밀값 (현재는 없음, 배포 시 실수 방지)
+.streamlit/secrets.toml
+.env

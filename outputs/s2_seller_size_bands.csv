@@ -1,0 +1,6 @@
+size_band,n_sellers,n_orders,order_share_pct,pooled_late_rate_pct,pooled_low_score_rate_pct,pooled_cancel_rate_pct,pct_sellers_any_late,pct_sellers_late_rate_ge_20
+1: 1-4,1289,2552,2.63,7.28,19.14,3.68,11.71,11.71
+2: 5-19,964,9580,9.87,6.91,13.91,0.98,42.74,12.14
+3: 20-49,384,12163,12.53,6.75,12.87,0.51,79.69,4.17
+4: 50-99,211,14906,15.35,6.73,13.01,0.32,94.31,1.9
+5: 100+,205,57878,59.62,6.92,13.81,0.26,99.51,0.0

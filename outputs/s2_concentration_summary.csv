@@ -1,0 +1,10 @@
+dimension,problem_type,n_entities,n_entities_with_problem,n_problems,pct_entities_zero_problem,top20_problem_share_pct,top20_base_share_pct,entities_for_80pct_problem_pct,base_share_at_80pct_problem_pct
+category,canceled,74,49,448,33.78,74.78,74.49,21.62,79.98
+category,late,74,67,6546,9.46,77.65,76.2,20.27,78.8
+category,low_score,74,73,14152,1.35,76.73,76.19,21.62,80.22
+seller,canceled,3053,320,448,89.52,100.0,37.03,7.57,17.31
+seller,late,3053,1272,6516,54.08,88.06,74.73,13.04,68.73
+seller,low_score,3053,1819,13217,40.26,84.76,78.63,15.49,74.38
+seller_state,canceled,22,10,448,54.55,93.08,90.9,9.09,78.91
+seller_state,late,22,18,6516,18.18,93.16,90.86,9.09,78.61
+seller_state,low_score,22,21,13217,4.55,92.0,90.89,9.09,78.59

@@ -1,0 +1,7 @@
+pair,result_role,top_q_pct,threshold_excess,label_k,n_evaluated,n_positive,n_flagged,n_tp,n_fp,n_fn,n_tn,precision_pct,recall_pct,base_rate_pct,lift,n_flagged_sp,flagged_sp_pct,evaluated_sp_pct
+S3b,supplementary (reported after selection),20,1.04,0,337,99,66,46,20,53,218,69.7,46.46,29.38,2.37,52,78.79,67.36
+S3b,supplementary (reported after selection),20,1.04,1,337,75,66,41,25,34,237,62.12,54.67,22.26,2.79,52,78.79,67.36
+S3b,supplementary (reported after selection),5,6.11,2,337,59,17,14,3,45,275,82.35,23.73,17.51,4.7,13,76.47,67.36
+S3b,supplementary (reported after selection),10,3.82,2,337,59,30,21,9,38,269,70.0,35.59,17.51,4.0,24,80.0,67.36
+S3b,supplementary (reported after selection),30,-0.09,2,337,59,95,40,55,19,223,42.11,67.8,17.51,2.4,70,73.68,67.36
+S3b,supplementary (reported after selection),20,1.04,3,337,44,66,25,41,19,252,37.88,56.82,13.06,2.9,52,78.79,67.36

@@ -1,0 +1,12 @@
+check_name,actual,expected,status
+"months in period (expect 20, consecutive)",20,20,OK
+sum n_orders = v_orders_clean rows,99092,99092,OK
+sum n_delay_eligible = v_orders_clean,96019,96019,OK
+sum n_late = v_orders_clean,6529,6529,OK
+sum n_canceled = v_orders_clean,1182,1182,OK
+sum n_reviewed = v_orders_clean,98330,98330,OK
+sum n_low_score = v_orders_clean,14382,14382,OK
+sum n_ship_eligible = v_s4_seller_orders,94770,94770,OK
+sum n_ship_late = v_s4_seller_orders,5492,5492,OK
+months where SP + non-SP ship_late != all,0,0,OK
+months with active sellers > all sellers in period,0,0,OK

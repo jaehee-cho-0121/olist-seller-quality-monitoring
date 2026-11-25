@@ -1,0 +1,2 @@
+n_orders,n_single_seller,n_multi_seller,n_no_items,n_canceled,n_delay_eligible,n_delivered_not_eligible,n_late,late_rate_pct,n_reviewed,n_low_score,low_score_rate_pct
+99092,97079,1274,739,1182,96019,192,6529,6.8,98330,14382,14.63

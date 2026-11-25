@@ -1,0 +1,5 @@
+split_option,n_front_orders,n_carrier_after_cutoff,n_customer_after_cutoff,n_review_after_cutoff
+S1,44101,626,2479,2916
+S2,57863,784,3651,4498
+S3a,14335,206,1090,1558
+S3b,29766,626,2479,2891

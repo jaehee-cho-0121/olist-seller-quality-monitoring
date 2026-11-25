@@ -1,0 +1,6 @@
+check_name,n_rows
+price <= 0,0
+freight_value < 0,0
+review_score NULL or outside 1-5,0
+payment_value <= 0,9
+payment_type = not_defined,3

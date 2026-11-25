@@ -1,0 +1,7 @@
+check_name,n_rows
+order_items with no matching order,0
+order_items with no matching product,0
+order_items with no matching seller,0
+orders with no items,775
+reviews with no matching order,0
+orders with no matching customer,0

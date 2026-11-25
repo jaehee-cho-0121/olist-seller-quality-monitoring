@@ -1,0 +1,8 @@
+order_status,n_orders_without_review
+delivered,646
+shipped,75
+canceled,20
+unavailable,14
+processing,6
+invoiced,5
+created,2

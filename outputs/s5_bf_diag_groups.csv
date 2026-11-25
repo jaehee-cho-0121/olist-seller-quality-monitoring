@@ -1,0 +1,7 @@
+seller_group,version,n_sellers,n_front_ship_eligible,n_front_ship_late,front_ship_late_pct,platform_front_ship_late_pct,sum_front_excess,avg_front_excess,n_flagged,n_tp,n_fp,nov_share_of_front_pct
+SP,without_nov,227,9237,312,3.38,3.97,-54.81,-0.24,35,15,20,0.0
+SP,with_nov,227,13580,699,5.15,5.31,-22.06,-0.1,52,24,28,31.98
+non-SP,without_nov,110,3052,92,3.01,3.97,-29.2,-0.27,11,6,5,0.0
+non-SP,with_nov,110,4521,180,3.98,5.31,-60.05,-0.55,14,8,6,32.49
+all,without_nov,337,12289,404,3.29,3.97,-84.01,-0.25,46,21,25,0.0
+all,with_nov,337,18101,879,4.86,5.31,-82.11,-0.24,66,32,34,32.11

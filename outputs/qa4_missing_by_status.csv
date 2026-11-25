@@ -1,0 +1,7 @@
+order_status,n_orders,n_carrier_null,n_approved_null,n_limit_null,n_carrier_present
+delivered,94939,2,14,0,94937
+shipped,1095,0,0,0,1095
+canceled,448,378,0,0,70
+processing,299,299,0,0,0
+invoiced,296,296,0,0,0
+approved,2,2,0,0,0

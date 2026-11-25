@@ -1,0 +1,4 @@
+option,n_reviewed_orders,n_low_score_orders,n_one_star_orders,n_low_among_multi_review
+A: latest answer,98673,14494,11363,98
+B: average score,98673,14449,11316,53
+C: minimum score,98673,14533,11393,137

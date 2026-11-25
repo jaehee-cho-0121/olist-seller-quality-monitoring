@@ -1,0 +1,9 @@
+order_status,n_orders_total,n_orders_without_items
+unavailable,609,603
+canceled,625,164
+created,5,5
+invoiced,314,2
+shipped,1107,1
+delivered,96478,0
+processing,301,0
+approved,2,0

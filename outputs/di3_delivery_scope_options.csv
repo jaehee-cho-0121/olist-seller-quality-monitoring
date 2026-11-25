@@ -1,0 +1,4 @@
+option,n_orders,n_late,late_rate_pct
+A: all delivered with date,96470,6534,6.77
+B: A minus clear date errors,96282,6532,6.78
+C: B minus carrier-before-approval,95097,6510,6.85

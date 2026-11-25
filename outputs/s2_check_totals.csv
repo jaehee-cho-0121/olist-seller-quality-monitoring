@@ -1,0 +1,5 @@
+check_name,actual,expected
+seller sum vs v_seller_orders,97079,97079
+state sum vs v_seller_orders,97079,97079
+seller late sum vs v_seller_orders,6516,6516
+category order sum (>= distinct orders),99154,98353

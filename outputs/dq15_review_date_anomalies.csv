@@ -1,0 +1,4 @@
+check_name,n_rows
+answer before creation,0
+review created before purchase date,64
+review created before customer delivery date (delivered orders),5126

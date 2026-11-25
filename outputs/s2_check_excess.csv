@@ -1,0 +1,4 @@
+dimension,n_entities,sum_excess_late,sum_excess_canceled,sum_excess_low_score
+category,74,0.0,0.0,0.0
+seller,3053,0.0,0.0,-0.0
+seller_state,22,0.0,0.0,-0.0

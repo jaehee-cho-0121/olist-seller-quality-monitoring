@@ -1,0 +1,8 @@
+top_q_pct,label_k,result_role,calib_n_evaluated,test_n_evaluated,calib_n_flagged,test_n_flagged,calib_precision_pct,test_precision_pct,precision_diff_pp,calib_recall_pct,test_recall_pct,recall_diff_pp,calib_base_rate_pct,test_base_rate_pct,calib_lift,test_lift
+20,2,main (pre-selected),199,337,39,66,35.9,48.48,12.58,38.89,54.24,15.35,18.09,17.51,1.98,2.77
+20,0,supplementary (reported after selection),199,337,39,66,58.97,69.7,10.73,37.7,46.46,8.76,30.65,29.38,1.92,2.37
+20,1,supplementary (reported after selection),199,337,39,66,53.85,62.12,8.27,43.75,54.67,10.92,24.12,22.26,2.23,2.79
+5,2,supplementary (reported after selection),199,337,9,17,55.56,82.35,26.79,13.89,23.73,9.84,18.09,17.51,3.07,4.7
+10,2,supplementary (reported after selection),199,337,18,30,44.44,70.0,25.56,22.22,35.59,13.37,18.09,17.51,2.46,4.0
+30,2,supplementary (reported after selection),199,337,54,95,29.63,42.11,12.48,44.44,67.8,23.36,18.09,17.51,1.64,2.4
+20,3,supplementary (reported after selection),199,337,39,66,28.21,37.88,9.67,40.74,56.82,16.08,13.57,13.06,2.08,2.9

@@ -1,0 +1,2 @@
+pair,result_role,top_q_pct,threshold_excess,label_k,n_evaluated,n_positive,n_flagged,n_tp,n_fp,n_fn,n_tn,precision_pct,recall_pct,base_rate_pct,lift,n_flagged_sp,flagged_sp_pct,evaluated_sp_pct
+S3b,main (pre-selected),20,1.04,2,337,59,66,32,34,27,244,48.48,54.24,17.51,2.77,52,78.79,67.36

@@ -1,0 +1,5 @@
+opt,description,n_orders,n_canceled_included,n_late_date,late_date_pct,n_late_time,late_time_pct,n_sellers
+A,all with carrier date,96102,70,5492,5.71,8660,9.01,2932
+B,A minus clear date errors,95940,70,5492,5.72,8660,9.03,2930
+C,B minus carrier before approval,94776,70,5492,5.79,8658,9.14,2924
+D,"B, non-canceled orders only",95870,0,5488,5.72,8652,9.02,2930

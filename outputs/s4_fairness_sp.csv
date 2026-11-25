@@ -1,0 +1,4 @@
+seller_group,n_evaluated,n_positive,n_flagged,n_tp,n_fp,n_fn,n_tn,base_rate_pct,flagged_rate_pct,precision_pct,recall_pct,false_positive_rate_pct,share_of_evaluated_pct,share_of_positive_pct,share_of_flagged_pct,front_ship_late_pct,back_ship_late_pct
+SP,227,42,52,24,28,18,157,18.5,22.91,46.15,57.14,15.14,67.36,71.19,78.79,5.15,4.58
+non-SP,110,17,14,8,6,9,87,15.45,12.73,57.14,47.06,6.45,32.64,28.81,21.21,3.98,4.42
+all,337,59,66,32,34,27,244,17.51,19.58,48.48,54.24,12.23,100.0,100.0,100.0,4.86,4.54
