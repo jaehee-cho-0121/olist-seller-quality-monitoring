@@ -1,4 +1,4 @@
-"""첫 페이지: 프로젝트 한 줄 설명 + 핵심 발견 3개 (analysis_notes.md 기준, 숫자는 CSV에서 계산) + 페이지 안내·정의·한계."""
+"""첫 페이지: 프로젝트 한 줄 설명 + 핵심 발견 3개 (docs/notes_ko/analysis_notes.md 기준, 숫자는 CSV에서 계산) + 페이지 안내·정의·한계."""
 import streamlit as st
 
 from dashboard.data import load

@@ -3,7 +3,7 @@
 -- ---------------------------------------------------------------------
 -- 원본 테이블은 그대로 두고, 결정 사항은 뷰(VIEW)로만 반영한다.
 --   → 원본을 고치지 않으니 결정을 바꾸고 싶으면 이 파일만 고쳐 다시 실행하면 된다.
--- 결정 내용과 근거: outputs/data_quality_log.md 의 'C. 결정 사항'
+-- 결정 내용과 근거: docs/notes_ko/data_quality_log.md 의 'C. 결정 사항'
 --
 -- 실행 순서: python scripts/load_db.py  (DB를 새로 만들면 뷰도 사라짐)
 --         → python scripts/run_sql.py sql/02_clean_views.sql

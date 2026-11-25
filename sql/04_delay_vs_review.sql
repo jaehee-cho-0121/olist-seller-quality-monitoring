@@ -6,7 +6,7 @@
 -- 질문 3: SP 셀러의 지연률이 높은 것은 셀러 탓인가, 배송 경로(다른 주로 보내는 주문) 탓인가?
 --
 -- 주의: 이 파일의 결과는 '같이 움직인다(상관)'는 것만 보여준다.
---       지연이 저평점의 원인이라고 단정하지 않는다. (outputs/analysis_notes.md 3단계 한계 참고)
+--       지연이 저평점의 원인이라고 단정하지 않는다. (docs/notes_ko/analysis_notes.md 3단계 한계 참고)
 --
 -- 입력: 02_clean_views.sql 의 정제 뷰
 --   - 질문 1, 2: v_orders_clean  (플랫폼 전체. 셀러 여러 명 주문도 포함)
@@ -125,7 +125,7 @@ ORDER BY b.bin_option, b.bin_order;
 
 
 -- [S3-3] 구간별 주문 수·평균 점수·1점 비율·1~2점 비율 (대시보드용)
--- ✅ 구간 확정: 후보 A (3단계 결정 1, 2026-11-21. 이유는 outputs/analysis_notes.md).
+-- ✅ 구간 확정: 후보 A (3단계 결정 1, 2026-11-21. 이유는 docs/notes_ko/analysis_notes.md).
 --   구간을 바꾸려면 WHERE의 'A'만 바꾸면 된다.
 -- n_one_star, n_low_score 건수도 같이 둔다 (비율만 보면 작은 구간이 과장돼 보임).
 -- @output: s3_delay_bin_metrics

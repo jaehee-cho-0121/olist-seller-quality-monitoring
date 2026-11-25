@@ -326,7 +326,7 @@
 - 별개 관찰: 11월 출고 지연률은 TP 셀러(SP 36.64, 비SP 36.03)가 FP 셀러(18.80, 14.74)보다 훨씬 높음 → 성수기에 크게 무너진 셀러가 다음 기간에도 나빠지는 경향(가설).
 
 ### README 운영 제안 후보 (5단계 추가)
-- "If the rule's earlier (scoring) window includes a peak season such as Black Friday, consider seasonal adjustment or excluding the peak month. This is a next-version idea and must be re-validated on new data, not on the test pair used here." (진단 근거: 11월이 평가 대상 셀러의 앞 기간 지연률을 SP 5.15 → 3.38, 비SP 3.98 → 3.01로 끌어올렸고 걸림 66명 중 20명은 11월을 빼면 기준값 아래)
+- "If the rule's earlier (scoring) window includes a peak season such as Black Friday, consider seasonal adjustment or excluding the peak month. This is a next-version idea and must be re-validated on new data, not on the test pair used here." (진단 근거: 11월이 평가 대상 셀러의 앞 기간 지연률을 SP 5.15 → 3.38, 비SP 3.98 → 3.01로 끌어올렸고 걸림 66명 중 28명은 11월을 빼면 기준값 아래, 대신 8명이 새로 걸려 66 → 46명. s5_bf_diag_outcomes)
 - 한계 문장 후보: "Removing November 2017 from the scoring window did not remove the SP vs non-SP false-positive gap (10.81% vs 5.38%), so Black Friday alone does not explain it; group sizes are small (6 non-SP false positives)."
 
 ## 7단계: Streamlit 대시보드 (`streamlit_app.py`, `dashboard/`) — 1차 버전 (2026-11-24)
