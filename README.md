@@ -39,7 +39,7 @@ SQLite + plain SQL (window functions, CTEs, views). Python is used only to load 
 4. **Calibration and test backtest** (`sql/05_seller_risk.sql`). The score is the seller's *ship-out late* excess: handed to the carrier after the shipping-limit date, which is the part of delivery the seller controls.
    - Calibration pair: score on 2017-01–05, outcome on 2017-07–12. The rule, threshold (top 20% → excess ≥ 1.04) and label (later-period excess > 2) were chosen here.
    - Test pair: score on 2017-07–11, outcome on 2018-01–06. The fixed rule was evaluated once.
-   - A one-month buffer separates the scoring and outcome windows. Only sellers with ≥ 10 orders in both windows are evaluated.
+   - A one-month buffer separates the scoring and outcome windows. Only sellers with ≥ 10 orders in the scoring window and ≥ 10 ship-out-eligible orders in the outcome window are evaluated.
 5. **Fairness check** (post-hoc, rule unchanged). Test-pair results are split by SP vs non-SP sellers, comparing false-positive rates with a Fisher exact test. A follow-up diagnostic checks whether Black Friday 2017 in the scoring window explains the gap.
 6. **Monthly KPIs** (`sql/06_monthly_kpis.sql`). Purchase-month cohorts with month-over-month changes (`LAG`) and manually tagged anomalous periods.
 
@@ -62,7 +62,7 @@ SQLite + plain SQL (window functions, CTEs, views). Python is used only to load 
 - **"Late" is relative to the promise.** It is measured against the platform's estimated delivery date, not absolute delivery time. A seller group can look late because its promised dates are shorter, not only because it ships more slowly.
 - **The rule is a prioritization tool.** With precision around 48% (lift 2.8× over the base rate), about half of flagged sellers did not worsen. It is not suitable for automatic penalties.
 - **The SP false-positive gap is a warning sign, not a proven bias.** Among the 337 evaluated sellers, SP sellers did ship late more often in the earlier window (5.15% vs 3.98%), but the gap closed in the later window (4.58% vs 4.42%). Removing November 2017 did not remove the gap (10.81% vs 5.38%). The groups are small (6 non-SP false positives).
-- **Limited evaluation coverage.** Only sellers with at least 10 orders in both periods are evaluated (337 sellers in the test pair). New sellers and sellers who stopped selling are not evaluated.
+- **Limited evaluation coverage.** Only sellers with at least 10 orders in the earlier period and at least 10 ship-out-eligible orders in the later period are evaluated (337 sellers in the test pair). New sellers and sellers who stopped selling are not evaluated.
 
 Other limitations are in the [decision log](docs/notes_ko/analysis_notes.md): the remaining overlap after the one-month buffer (27 of 24,201 earlier-window orders), the noisy calibration baseline in Jan–Feb 2017, the purchase-month cohort definition, single-seller scope of the ship-out metric, and route comparisons that control for destination state only.
 

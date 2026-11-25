@@ -17,6 +17,7 @@ BIN_LABELS = {
     "early_1_5": "1–5 early", "on_time_day": "On the day", "late_1_2": "1–2 late",
     "late_3_5": "3–5 late", "late_6_10": "6–10 late", "late_11plus": "11+ late",
 }
+MIN_DEST_ORDERS = 100  # sql/04_delay_vs_review.sql [S3-7]: 양쪽 모두 판정 대상 100건 이상인 고객 주만
 ROUTE_LABELS = {"1_SP_to_SP": "SP → SP", "2_SP_to_other": "SP → other state",
                 "3_nonSP_same_state": "non-SP → same state", "4_nonSP_other_state": "non-SP → other state"}
 
@@ -29,8 +30,10 @@ c = st.columns(4)
 c[0].metric("Median delay days", f"{pct[50]:+d}", help=f"90th percentile {pct[90]:+d}, 99th {pct[99]:+d}")
 c[1].metric("Orders delivered late", f"{late_bins['share_of_orders_pct'].sum():.2f}%",
             help=f"{late_bins['n_orders'].sum():,} of {bins['n_orders'].sum():,} orders")
-c[2].metric("Share of all 1-star reviews from late orders",
-            f"{late_bins['n_one_star'].sum() / bins['n_one_star'].sum() * 100:.2f}%")
+c[2].metric("Share of 1-star reviews from late orders",
+            f"{late_bins['n_one_star'].sum() / bins['n_one_star'].sum() * 100:.2f}%",
+            help=f"{late_bins['n_one_star'].sum():,} of {bins['n_one_star'].sum():,} 1-star reviews on delivered orders "
+                 "judged for delay (reviews on canceled or undelivered orders are not counted)")
 c[3].metric("1-star share, 1–2 days late", f"{bins.set_index('delay_bin').loc['late_1_2', 'one_star_rate_pct']:.2f}%")
 c[3].caption(f"vs {bins.set_index('delay_bin').loc['on_time_day', 'one_star_rate_pct']:.2f}% for orders arriving on the day")
 
@@ -108,7 +111,7 @@ k = st.segmented_control("Compare", list(SAME), default="late",
                          format_func=lambda x: SAME[x][2]) or "late"
 sp_col, ot_col, title = SAME[k]
 n_sp_higher = int((same[sp_col] > same[ot_col]).sum())
-st.caption(f"{len(same)} destination states with ≥ 100 eligible orders on both sides; local sellers excluded. "
+st.caption(f"{len(same)} destination states with ≥ {MIN_DEST_ORDERS} eligible orders on both sides; local sellers excluded. "
            f"SP value is higher in {n_sp_higher} of {len(same)} states.")
 d = pd.concat([
     same[["customer_state", sp_col]].rename(columns={sp_col: "value"}).assign(group="SP"),

@@ -30,8 +30,10 @@
 | 문제 | 문제 0건 셀러 비율 | 문제 80%를 채우는 셀러 비율 | 그 셀러들의 주문 비중 |
 |---|---|---|---|
 | canceled | 89.52% | 7.57% | 17.31% |
-| late | 54.08% | 13.04% | 68.73% |
+| late | 56.48% | 13.62% | 68.73% |
 | low_score | 40.26% | 15.49% | 74.38% |
+
+- 지연 행의 셀러 수는 지연 판정 대상이 1건 이상인 2,923명 (판정 대상 0건 130명 제외, 2026-11-25 리뷰 반영). 전에는 130명이 분모에만 들어가 0건 비율 54.08% + 문제 있음 41.66% = 95.74%로 100%가 맞지 않았다. 제외 후 바뀐 값: 0건 비율 54.08 → 56.48, 80% 도달 셀러 비율 13.04 → 13.62, 상위 20% 문제 비중 88.06 → 87.26, 상위 20% 주문 비중 74.73 → 74.28 (80% 도달 셀러의 주문 비중 68.73은 그대로).
 
 - 취소: 셀러 7.57%가 취소의 80%를 만들지만 주문은 17.31%뿐 → 주문량으로 설명 안 되는 집중.
 - 지연: 80%를 만드는 셀러들의 주문 비중이 68.73% → 주문량 이상으로 약간 집중.
@@ -246,7 +248,7 @@
 - "In the calibration pair, the platform's expected ship-out late rate for the earlier period (7.80%) is inflated by unusually high rates in Jan–Feb 2017 (18.77%, 15.52%), so earlier-period excess counts in calibration are noisier than in the test pair."
 - "Even with a one-month buffer, 27 earlier-period orders in the test pair had their carrier hand-off recorded after the cutoff date (out of 24,201)."
 - "With precision around 48% (lift 2.8x over the base rate), the rule is suited to prioritizing sellers for manual review, not to automatic penalties: about half of flagged sellers did not worsen."
-- "Evaluation covers only sellers with at least 10 orders in both periods (337 sellers in the test pair); new sellers and sellers who stopped selling are not evaluated."
+- "Evaluation covers only sellers with at least 10 orders in the earlier period and at least 10 ship-out-eligible orders in the later period (337 sellers in the test pair); new sellers and sellers who stopped selling are not evaluated."
 - "Flagged sellers are more often from SP (78.79%) than the evaluated population (67.36%) and the sellers who actually worsened (71.19%). Among sellers who did not worsen, 15.14% of SP sellers were flagged vs 6.45% of non-SP sellers (28/185 vs 6/93; Fisher p = 0.051). SP sellers did ship late more often in the earlier period (5.15% vs 3.98%), but the gap closed in the later period (4.58% vs 4.42%). With small groups this is a warning sign, not a proven bias."
 
 ## 5단계: 월별 KPI (`sql/06_monthly_kpis.sql`)
@@ -345,5 +347,5 @@
 | # | 항목 | 결정 | 반영 |
 |---|---|---|---|
 | 1 | 셀러 ID | 화면·CSV 모두 'Seller #N' (N = 주문 수 많은 순 순번, 같으면 seller_id 순) | `sql/03_concentration.sql`에 `v_s2_seller_labels` 뷰 추가, s2_seller_metrics(`seller_id` → `seller_label`)·s2_pareto_curve(셀러 행 entity)만 변경. 분석 뷰는 seller_id 유지. 재실행 후 확인: 나머지 s2 CSV 6개 완전히 같음, 두 파일의 숫자 컬럼 같음, 두 파일의 번호 매핑 일치, outputs/ 전체 CSV에 32자리 해시 0건 |
-| 2 | 첫 화면 | Overview. 맨 위에 한 줄 설명 + 핵심 발견 3개 | 발견 = (1) 예상일 넘기면 1~2점 급증 (12.43 → 25.48 → 56.73%, 지연 주문 6.80%가 1점 리뷰의 36.88%), (2) 주 경계를 넘는 주문끼리 비교해도 SP 9.67% vs 비SP 5.84% + 약속 기간 27.81 vs 29.14일, (3) 시험 쌍 정밀도 48.48%·lift 2.77배 + SP 오탐률 15.14 vs 6.45% |
+| 2 | 첫 화면 | Overview. 맨 위에 한 줄 설명 + 핵심 발견 3개 | 발견 = (1) 예상일 넘기면 1~2점 급증 (12.43 → 25.48 → 56.73%, 지연 주문 6.80%가 판정 대상 주문 1점 리뷰의 36.88%), (2) 주 경계를 넘는 주문끼리 비교해도 SP 9.67% vs 비SP 5.84% + 약속 기간 27.81 vs 29.14일, (3) 시험 쌍 정밀도 48.48%·lift 2.77배 + SP 오탐률 15.14 vs 6.45% |
 | 3 | 진입 파일 | `streamlit_app.py` 유지 | — |

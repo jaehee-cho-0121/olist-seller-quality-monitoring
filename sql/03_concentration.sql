@@ -112,11 +112,16 @@ GROUP BY category;
 -- 3) cum_base_pct: 같은 순서로 '분모(주문)'도 누적한다.
 --    → "상위 20% 셀러가 지연의 X%를 차지하지만, 주문으로는 Y%" 처럼
 --      문제 집중이 단지 주문량 때문인지 비교하는 데 쓴다.
+-- 셀러 지연: 지연 판정 대상이 0건인 셀러(130명)는 뺀다 (2026-11-25 리뷰 반영).
+--   이 셀러들은 n_late 가 NULL('해당 없음')이라 '문제 0건'에도 '문제 있음'에도 안 세지는데
+--   대상 수(n_entities)에만 들어가, 0건 비율 + 문제 있음 비율이 100%가 되지 않았다.
+--   (리뷰 0건 셀러 5명의 저평점 행은 그대로 둔다. 영향 0.06%p 이하)
 DROP VIEW IF EXISTS v_s2_pareto_curve;
 CREATE VIEW v_s2_pareto_curve AS
 WITH long AS (
     SELECT 'seller' AS dimension, 'late' AS problem_type, seller_id AS entity,
            n_late AS n_problem, n_delay_eligible AS n_base FROM v_s2_seller_metrics
+    WHERE n_delay_eligible > 0
     UNION ALL
     SELECT 'seller', 'canceled',  seller_id, n_canceled,  n_orders   FROM v_s2_seller_metrics
     UNION ALL
@@ -230,6 +235,7 @@ ORDER BY p.dimension, p.problem_type, p.entity_rank;
 -- entities_for_80pct_problem_pct : 문제의 80%를 채우는 데 필요한 대상 비율 (작을수록 집중)
 -- base_share_at_80pct_problem_pct : 그 대상들이 가진 주문(분모) 비중
 -- pct_entities_zero_problem : 문제가 한 건도 없는 대상의 비율
+--   (셀러 지연의 대상 = 지연 판정 대상 1건 이상 셀러. [V2-4] 참고)
 -- 누적 비율은 계속 커지기만 하므로(단조 증가),
 --   'cum_entity_pct <= 20 인 행 중 최대값' = 상위 20% 지점의 값,
 --   'cum_problem_pct >= 80 인 행 중 최소값' = 80%에 처음 도달한 지점의 값.

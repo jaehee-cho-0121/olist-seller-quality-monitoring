@@ -20,8 +20,8 @@ choice = st.segmented_control(
     "Period", options, default="normal",
     format_func=lambda t: PERIOD_LABELS[t] if t == "normal" else f"{PERIOD_LABELS[t]} ({p.loc[t, 'n_months']} mo)",
 ) or "normal"
-st.caption("Normal months = the 15 months outside the three marked periods.")
 row, base = p.loc[choice], p.loc["normal"]
+st.caption(f"Normal months = the {base['n_months']} months outside the three marked periods.")
 
 
 def delta(col, fmt="{:+.2f} pp"):
@@ -38,7 +38,7 @@ cols[4].metric("Avg review score", f"{row['avg_score']:.2f}", delta("avg_score",
 cols[5].metric("1–2 star reviews", f"{row['low_score_pct']:.2f}%", delta("low_score_pct"),
                delta_color="inverse")
 if choice != "normal":
-    st.caption("Deltas are versus the 15 normal months.")
+    st.caption(f"Deltas are versus the {base['n_months']} normal months.")
 
 # ---- 지연률 두 종류: 같은 단위(%)라 한 축에 같이 그림 ----
 st.subheader("Customer late vs seller ship-out late")

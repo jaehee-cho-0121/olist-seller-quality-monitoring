@@ -1,11 +1,14 @@
 -- =====================================================================
 -- 05_seller_risk.sql : 4단계 - 위험 셀러 판정 규칙 백테스트
 -- ---------------------------------------------------------------------
--- [현재 범위: 4단계 앞부분 = 점검과 결정 자료만]
---   Part 1. 셀러 출고 지연 지표의 데이터 품질 점검   (qa4_*)
---   Part 2. 출고 지연 지표를 만들 때 정할 것들의 후보별 영향 (dec4_*)
---   Part 3. 기간 분리 후보별 셀러 수                  (dec4_*)
---   ※ 판정 규칙·기준값은 아직 만들지 않는다. 사용자가 Part 2·3을 보고 결정한 뒤에 추가.
+-- [구성]
+--   Part 1. 셀러 출고 지연 지표의 데이터 품질 점검              (qa4_*)
+--   Part 2. 출고 지연 지표를 만들 때 정할 것들의 후보별 영향     (dec4_*)
+--   Part 3. 기간 분리 후보별 셀러 수                             (dec4_*)
+--   Part 4. 결정 반영: 출고 지연 플래그, 평가 쌍, 보정 쌍 규칙 후보 비교 (dec4_*)
+--   Part 5. 시험 쌍 평가 — 고정된 규칙을 한 번만 실행           (s4_*)
+--   Part 6. 사후 진단: SP / 비SP 공정성 점검 (규칙 변경 없음)    (s4_fairness_sp)
+--   Part 1~3은 결정 전 자료, Part 4~6은 결정(2026-11-21, 11-24) 이후 추가된 부분이다.
 --
 -- 출고 지연(셀러 책임 구간)의 정의 후보
 --   셀러가 택배사에 넘긴 시점(orders.order_delivered_carrier_date)이
@@ -692,8 +695,34 @@ ORDER BY r.metric, qs.q;
 -- =====================================================================
 
 
+-- [V4-5a] 메인 조합 (q, k) — 한 곳에서만 정의한다 (2026-11-25 리뷰 반영)
+-- 메인 q = 20, 메인 k = 2 (4단계 결정 7·8). S4-1~S4-5, 06의 V5-2가 모두 이 뷰를 읽는다.
+DROP VIEW IF EXISTS v_s4_main_setting;
+CREATE VIEW v_s4_main_setting AS
+SELECT 20 AS main_q, 2 AS main_k;
+
+
+-- [V4-5b] R2 기준값 (1행 = q 1개) — S3a 앞 기간 분포에서만 구한다 (DEC4-10과 같은 방법)
+-- V4-5, S4-5, 06의 V5-2가 같은 계산을 각자 복사해 쓰던 것을 이 뷰 하나로 모았다.
+-- 앞 기간 10건+ 셀러를 초과 건수 큰 순으로 세우고, 번호 <= ceil(n * q / 100) 인 값 중 최솟값 = 경계값.
+DROP VIEW IF EXISTS v_s4_r2_thresholds;
+CREATE VIEW v_s4_r2_thresholds AS
+WITH ranked AS (
+    SELECT f_ship_excess AS val,
+           ROW_NUMBER() OVER (ORDER BY f_ship_excess DESC) AS rn,
+           COUNT(*)     OVER ()                            AS n
+    FROM v_s4_pair_seller
+    WHERE pair = 'S3a' AND is_front_eligible = 1 AND f_ship_excess IS NOT NULL
+),
+qs AS (SELECT column1 AS q FROM (VALUES (5), (10), (20), (30)))
+SELECT qs.q, MIN(r.val) AS threshold
+FROM ranked r
+JOIN qs ON r.rn <= (r.n * qs.q + 99) / 100
+GROUP BY qs.q;
+
+
 -- [V4-5] R2 규칙 평가표 (1행 = 쌍 x q x k)
--- thr: S3a 앞 기간 분포에서만 경계값을 구한다 (DEC4-10과 같은 방법).
+-- thr: S3a에서 구한 경계값 (V4-5b).
 -- ev : 두 쌍의 평가 대상 셀러에 같은 경계값을 적용해 걸림/양성을 표시.
 -- 혼동행렬: TP 걸림+양성, FP 걸림+음성, FN 안 걸림+양성, TN 안 걸림+음성
 -- lift = 정밀도 / 양성 비율 (무작위로 같은 수를 걸었을 때 대비 몇 배)
@@ -702,19 +731,8 @@ CREATE VIEW v_s4_r2_eval AS
 WITH ps AS (
     SELECT * FROM v_s4_pair_seller
 ),
-ranked AS (
-    SELECT f_ship_excess AS val,
-           ROW_NUMBER() OVER (ORDER BY f_ship_excess DESC) AS rn,
-           COUNT(*)     OVER ()                            AS n
-    FROM ps
-    WHERE pair = 'S3a' AND is_front_eligible = 1 AND f_ship_excess IS NOT NULL
-),
-qs AS (SELECT column1 AS q FROM (VALUES (5), (10), (20), (30))),
 thr AS (
-    SELECT qs.q, MIN(r.val) AS threshold
-    FROM ranked r
-    JOIN qs ON r.rn <= (r.n * qs.q + 99) / 100
-    GROUP BY qs.q
+    SELECT q, threshold FROM v_s4_r2_thresholds
 ),
 k AS (SELECT column1 AS label_k FROM (VALUES (0), (1), (2), (3))),
 ev AS (
@@ -741,7 +759,8 @@ agg AS (
     GROUP BY pair, q, threshold, label_k
 )
 SELECT pair,
-       CASE WHEN q = 20 AND label_k = 2 THEN 'main (pre-selected)'
+       CASE WHEN q = (SELECT main_q FROM v_s4_main_setting)
+             AND label_k = (SELECT main_k FROM v_s4_main_setting) THEN 'main (pre-selected)'
             ELSE 'supplementary (reported after selection)' END            AS result_role,
        q                                                                  AS top_q_pct,
        ROUND(threshold, 2)                                                AS threshold_excess,
@@ -759,17 +778,21 @@ FROM agg;
 
 -- [S4-1] 메인 결과: 시험 쌍 S3b, R2, q=20, k=2
 -- @output: s4_backtest_main
-SELECT * FROM v_s4_r2_eval
-WHERE pair = 'S3b' AND top_q_pct = 20 AND label_k = 2;
+SELECT e.*
+FROM v_s4_r2_eval e
+JOIN v_s4_main_setting m ON e.top_q_pct = m.main_q AND e.label_k = m.main_k
+WHERE e.pair = 'S3b';
 
 
 -- [S4-2] 보조 보고 (사전 선택 후): 시험 쌍 S3b, 같은 R2 규칙의 다른 q (k=2) 와 다른 k (q=20)
 -- 선택에 쓰지 않았음을 result_role 컬럼으로 명시한다.
 -- @output: s4_backtest_supplementary
-SELECT * FROM v_s4_r2_eval
-WHERE pair = 'S3b'
-  AND ((label_k = 2 AND top_q_pct <> 20) OR (top_q_pct = 20 AND label_k <> 2))
-ORDER BY label_k, top_q_pct;
+SELECT e.*
+FROM v_s4_r2_eval e
+CROSS JOIN v_s4_main_setting m
+WHERE e.pair = 'S3b'
+  AND ((e.label_k = m.main_k AND e.top_q_pct <> m.main_q) OR (e.top_q_pct = m.main_q AND e.label_k <> m.main_k))
+ORDER BY e.label_k, e.top_q_pct;
 
 
 -- [S4-3] 보정 쌍 대비 시험 쌍: 같은 (q, k) 조합의 성능 변화
@@ -787,8 +810,9 @@ SELECT c.top_q_pct, c.label_k, c.result_role,
 FROM v_s4_r2_eval c
 JOIN v_s4_r2_eval t
   ON t.top_q_pct = c.top_q_pct AND t.label_k = c.label_k AND t.pair = 'S3b'
+CROSS JOIN v_s4_main_setting m
 WHERE c.pair = 'S3a'
-  AND ((c.label_k = 2) OR (c.top_q_pct = 20))
+  AND ((c.label_k = m.main_k) OR (c.top_q_pct = m.main_q))
 ORDER BY (c.result_role LIKE 'main%') DESC, c.label_k, c.top_q_pct;
 
 
@@ -819,32 +843,27 @@ ORDER BY pair, label_k, top_q_pct;
 
 -- [S4-5] SP vs 비SP 그룹별 진단 (메인 조합만)
 -- @output: s4_fairness_sp
-WITH ranked AS (
-    SELECT f_ship_excess AS val,
-           ROW_NUMBER() OVER (ORDER BY f_ship_excess DESC) AS rn,
-           COUNT(*)     OVER ()                            AS n
-    FROM v_s4_pair_seller
-    WHERE pair = 'S3a' AND is_front_eligible = 1 AND f_ship_excess IS NOT NULL
-),
-thr AS (   -- S3a 상위 20% 경계값 (V4-5와 같은 계산, 고정값)
-    SELECT MIN(val) AS threshold FROM ranked WHERE rn <= (n * 20 + 99) / 100
+WITH thr AS (   -- 메인 q의 S3a 경계값 (V4-5b, 고정값)과 메인 k
+    SELECT t.threshold, m.main_k
+    FROM v_s4_r2_thresholds t
+    JOIN v_s4_main_setting m ON t.q = m.main_q
 ),
 ev AS (
     SELECT CASE WHEN ps.seller_state = 'SP' THEN 'SP' ELSE 'non-SP' END AS seller_group,
            ps.f_ship_n, ps.f_ship_late, ps.b_ship_n, ps.b_ship_late,
            CASE WHEN ps.f_ship_excess >= thr.threshold AND ps.f_ship_excess > 0 THEN 1 ELSE 0 END AS flagged,
-           CASE WHEN ps.b_ship_excess > 2 THEN 1 ELSE 0 END                                       AS positive
+           CASE WHEN ps.b_ship_excess > thr.main_k THEN 1 ELSE 0 END                              AS positive
     FROM v_s4_pair_seller ps
     CROSS JOIN thr
     WHERE ps.pair = 'S3b' AND ps.is_evaluated = 1
 ),
-grp AS (   -- 그룹별 + 전체(all) 행
-    SELECT seller_group, * FROM ev
+grp AS (   -- 그룹별 + 전체(all) 행. ev 에도 seller_group 이 있어 묶는 열은 grp 로 이름을 따로 붙인다
+    SELECT seller_group AS grp, * FROM ev
     UNION ALL
     SELECT 'all', * FROM ev
 ),
 agg AS (
-    SELECT seller_group,
+    SELECT grp AS seller_group,
            COUNT(*)                            AS n_evaluated,
            SUM(positive)                       AS n_positive,
            SUM(flagged)                        AS n_flagged,
@@ -855,7 +874,7 @@ agg AS (
            SUM(f_ship_late) AS f_late, SUM(f_ship_n) AS f_n,
            SUM(b_ship_late) AS b_late, SUM(b_ship_n) AS b_n
     FROM grp
-    GROUP BY seller_group
+    GROUP BY grp
 ),
 tot AS (SELECT n_evaluated AS t_eval, n_positive AS t_pos, n_flagged AS t_flag FROM agg WHERE seller_group = 'all')
 SELECT a.seller_group,

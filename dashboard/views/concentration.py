@@ -19,11 +19,14 @@ tables = {
 # 문제 종류별 컬럼 이름 (건수, 분모, 비율, 초과 건수, 규모 구간 합산 비율)
 PROBLEMS = {
     "late": dict(label="Late delivery", n="n_late", base="n_delay_eligible", rate="late_rate_pct",
-                 excess="excess_late", band="pooled_late_rate_pct"),
+                 excess="excess_late", band="pooled_late_rate_pct",
+                 base_label="delivered orders judged for delay"),
     "low_score": dict(label="Low score (1–2)", n="n_low_score", base="n_reviewed",
-                      rate="low_score_rate_pct", excess="excess_low_score", band="pooled_low_score_rate_pct"),
+                      rate="low_score_rate_pct", excess="excess_low_score", band="pooled_low_score_rate_pct",
+                      base_label="reviewed orders"),
     "canceled": dict(label="Canceled", n="n_canceled", base="n_orders", rate="cancel_rate_pct",
-                     excess="excess_canceled", band="pooled_cancel_rate_pct"),
+                     excess="excess_canceled", band="pooled_cancel_rate_pct",
+                     base_label="all orders"),
 }
 DIMENSIONS = {"seller": "Seller", "seller_state": "Seller state", "category": "Product category"}
 
@@ -40,11 +43,14 @@ P = PROBLEMS[prob]
 s = summary.loc[(dim, prob)]
 
 c = st.columns(4)
+# 셀러 지연은 지연 판정 대상이 1건 이상인 셀러만 센다 (03_concentration.sql [V2-4])
+scope = (" with at least one delivered order judged for delay"
+         if (dim, prob) == ("seller", "late") else "")
 c[0].metric(f"{DIMENSIONS[dim]}s with zero problems", f"{s['pct_entities_zero_problem']:.2f}%",
-            help=f"{s['n_entities']:,} {DIMENSIONS[dim].lower()}s in total")
+            help=f"{int(s['n_entities']):,} {DIMENSIONS[dim].lower()}s in total{scope}")
 c[1].metric("Top 20%: share of problems", f"{s['top20_problem_share_pct']:.2f}%")
 c[2].metric("Top 20%: share of orders", f"{s['top20_base_share_pct']:.2f}%",
-            help="Share of the denominator (eligible orders) held by the same top-20% group")
+            help=f"Share of the denominator ({P['base_label']}) held by the same top-20% group")
 c[3].metric("Needed for 80% of problems", f"{s['entities_for_80pct_problem_pct']:.2f}%")
 c[3].caption(f"holding {s['base_share_at_80pct_problem_pct']:.2f}% of orders")
 
@@ -86,7 +92,7 @@ st.caption("Excess = actual problems − denominator × platform average rate. "
 t = tables[dim].copy()
 label_col = {"seller": "seller_label", "seller_state": "seller_state", "category": "category"}[dim]
 if dim == "seller":
-    t = t[t["n_orders"] >= MIN_SELLER_ORDERS]
+    t = t[t["n_orders"] >= MIN_SELLER_ORDERS].copy()  # 필터 결과에 열을 추가하므로 복사본으로
     # CSV에는 seller_id 대신 공개용 번호(Seller #N, 주문 수 순번)만 있다 (03_concentration.sql [V2-1b])
     t["label"] = t["seller_label"] + " (" + t["seller_state"] + ")"
     st.caption(f"Sellers with at least {MIN_SELLER_ORDERS} orders only ({len(t):,} sellers). "

@@ -275,22 +275,17 @@ FROM chk;
 -- [V5-2] 셀러별 진단표 (1행 = S3b 평가 대상 셀러 1명)
 DROP VIEW IF EXISTS v_s5_bf_seller;
 CREATE VIEW v_s5_bf_seller AS
-WITH ranked AS (   -- S3a 상위 20% 경계값 (05의 V4-5, S4-5와 같은 계산 → 1.04)
-    SELECT f_ship_excess AS val,
-           ROW_NUMBER() OVER (ORDER BY f_ship_excess DESC) AS rn,
-           COUNT(*)     OVER ()                            AS n
-    FROM v_s4_pair_seller
-    WHERE pair = 'S3a' AND is_front_eligible = 1 AND f_ship_excess IS NOT NULL
-),
-thr AS (
-    SELECT MIN(val) AS threshold FROM ranked WHERE rn <= (n * 20 + 99) / 100
+WITH thr AS (      -- 메인 q의 S3a 경계값(→ 1.04)과 메인 k. 05의 V4-5a·V4-5b 뷰를 그대로 쓴다
+    SELECT t.threshold, m.main_k
+    FROM v_s4_r2_thresholds t
+    JOIN v_s4_main_setting m ON t.q = m.main_q
 ),
 ev AS (            -- 4단계 메인 결과의 걸림, 양성 (그대로)
     SELECT ps.seller_id,
            CASE WHEN ps.seller_state = 'SP' THEN 'SP' ELSE 'non-SP' END AS seller_group,
            ps.f_ship_n, ps.f_ship_late, ps.f_ship_excess, ps.front_ship_rate,
            CASE WHEN ps.f_ship_excess >= thr.threshold AND ps.f_ship_excess > 0 THEN 1 ELSE 0 END AS flagged,
-           CASE WHEN ps.b_ship_excess > 2 THEN 1 ELSE 0 END                                       AS positive,
+           CASE WHEN ps.b_ship_excess > thr.main_k THEN 1 ELSE 0 END                              AS positive,
            thr.threshold
     FROM v_s4_pair_seller ps
     CROSS JOIN thr

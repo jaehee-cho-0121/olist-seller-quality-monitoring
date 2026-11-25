@@ -43,7 +43,7 @@ with c1:
         f"{bins.loc['on_time_day', 'low_score_rate_pct']:.2f}% on the estimated day → "
         f"{bins.loc['late_1_2', 'low_score_rate_pct']:.2f}% at 1–2 days late → "
         f"{bins.loc['late_3_5', 'low_score_rate_pct']:.2f}% at 3–5 days. Late orders are {late_share:.2f}% of "
-        f"delivered orders but {one_star_share:.2f}% of all 1-star reviews. Correlation, not proven causation."
+        f"delivered orders but {one_star_share:.2f}% of their 1-star reviews. Correlation, not proven causation."
     )
 with c2:
     st.markdown("**2. Orders from SP sellers arrive late more often — but not because SP sellers ship out later**")
@@ -79,13 +79,14 @@ st.markdown(
 )
 
 with st.expander("Definitions"):
+    # 전체 셀러 중 SP 비율 59.7% = sellers 테이블(3,095명) 기준. 집계 CSV에는 없는 값이라 문구로 둔다.
     st.markdown(
-        """
+        f"""
 - **Customer late**: delivered to the customer after the platform's estimated delivery date (date comparison).
 - **Seller ship-out late**: the seller handed the order to the carrier after the item's shipping limit date (date comparison, single-seller orders only).
 - **Low score**: review score of 1 or 2.
 - **Excess count**: actual problems − expected problems at the platform average rate. It shows "how many more problems than an average seller of this size".
-- **SP**: sellers located in São Paulo state (about two thirds of sellers).
+- **SP**: sellers located in São Paulo state: 59.7% of all sellers, and {main['evaluated_sp_pct']:.2f}% of the {main['n_evaluated']} sellers evaluated in the backtest.
 - **pp**: percentage points.
 """
     )
@@ -97,6 +98,6 @@ with st.expander("Limitations"):
 - "Late" is measured against the platform's estimated delivery date, not absolute delivery time. A seller group can look late because its promised dates are shorter.
 - Months are purchase-month cohorts: a November 2017 order delivered late in December counts toward November.
 - With precision around {main['precision_pct']:.0f}%, the rule is suited to prioritizing sellers for manual review, not to automatic penalties.
-- Backtest evaluation covers only sellers with at least 10 orders in both periods ({main['n_evaluated']} sellers in the test pair).
+- Backtest evaluation covers only sellers with at least 10 orders in the earlier period and at least 10 ship-out-eligible orders in the later period ({main['n_evaluated']} sellers in the test pair).
 """
     )

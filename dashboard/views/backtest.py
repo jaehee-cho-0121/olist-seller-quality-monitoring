@@ -136,8 +136,8 @@ If used in operations, show that SP flags carry a higher false-positive risk."""
 
 # ---- 블랙프라이데이 진단 ----
 st.subheader("Diagnosis: does Black Friday (Nov 2017) explain the SP false positives?")
-st.caption("Same 337 sellers and labels; earlier window shortened to Jul–Oct 2017 and platform average recomputed; "
-           "threshold unchanged. Diagnosis only — the rule is not changed on the test pair.")
+st.caption(f"Same {main['n_evaluated']} sellers and labels; earlier window shortened to Jul–Oct 2017 and platform "
+           "average recomputed; threshold unchanged. Diagnosis only — the rule is not changed on the test pair.")
 g = bf[bf["seller_group"] != "all"].copy()
 g["version"] = g["version"].map({"with_nov": "With Nov 2017", "without_nov": "Without Nov 2017"})
 vdom = ["With Nov 2017", "Without Nov 2017"]
