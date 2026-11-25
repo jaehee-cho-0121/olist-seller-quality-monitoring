@@ -43,9 +43,9 @@ P = PROBLEMS[prob]
 s = summary.loc[(dim, prob)]
 
 c = st.columns(4)
-# 셀러 지연은 지연 판정 대상이 1건 이상인 셀러만 센다 (03_concentration.sql [V2-4])
-scope = (" with at least one delivered order judged for delay"
-         if (dim, prob) == ("seller", "late") else "")
+# 셀러 지연·저평점은 분모가 1건 이상인 셀러만 센다 (03_concentration.sql [V2-4])
+scope = {("seller", "late"): " with at least one delivered order judged for delay",
+         ("seller", "low_score"): " with at least one review"}.get((dim, prob), "")
 c[0].metric(f"{DIMENSIONS[dim]}s with zero problems", f"{s['pct_entities_zero_problem']:.2f}%",
             help=f"{int(s['n_entities']):,} {DIMENSIONS[dim].lower()}s in total{scope}")
 c[1].metric("Top 20%: share of problems", f"{s['top20_problem_share_pct']:.2f}%")

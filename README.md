@@ -83,6 +83,7 @@ scripts/
 outputs/                   aggregated CSVs (dq/di/cv/qa/dec = checks and decisions; s2–s5 = results)
 docs/notes_ko/             decision log (Korean)
 dashboard/                 Streamlit pages and chart helpers (reads s2_–s5_ CSVs only)
+tests/                     dashboard tests (Streamlit AppTest)
 streamlit_app.py           dashboard entry point
 ```
 
@@ -113,3 +114,7 @@ python scripts/run_sql.py sql/04_delay_vs_review.sql
 python scripts/run_sql.py sql/05_seller_risk.sql
 python scripts/run_sql.py sql/06_monthly_kpis.sql
 ```
+
+Reproducibility: a full rebuild from the raw Kaggle CSVs reproduces every committed output (verified with git diff). The full rebuild takes about 15 minutes, mostly sql/05 and sql/06.
+
+**Tests** (dashboard, no server needed): `python tests/test_dashboard.py` and `python tests/test_review_fixes.py` (exit code 1 on any failure).
