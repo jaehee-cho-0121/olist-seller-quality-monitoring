@@ -95,7 +95,11 @@ with r1:
 with r2:
     sp_other = r.set_index("route_group").loc["2_SP_to_other"]
     nsp_other = r.set_index("route_group").loc["4_nonSP_other_state"]
-    st.metric("Cross-state: SP vs non-SP sellers", f"{sp_other['late_rate_pct']:.2f}% vs {nsp_other['late_rate_pct']:.2f}%")
+    # 값이 길면 좁은 화면에서 잘리므로 SP / 비SP 를 지표 두 개로 나눈다
+    st.markdown("**Cross-state late rate**")
+    m_sp, m_ns = st.columns(2)
+    m_sp.metric("SP sellers", f"{sp_other['late_rate_pct']:.2f}%")
+    m_ns.metric("non-SP sellers", f"{nsp_other['late_rate_pct']:.2f}%")
     sp_excess = r[r["route_group"].str.contains("_SP_")]["excess_late_vs_dest"].sum()
     st.caption(f"Excess late vs each customer state's own average, SP sellers combined: {sp_excess:+.2f} orders. "
                "SP sellers are not late just because they ship far.")

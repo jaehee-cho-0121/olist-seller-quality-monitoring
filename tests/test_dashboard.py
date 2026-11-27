@@ -82,7 +82,7 @@ def check(name, cond):
 
 # ---- 1. Overview 발견 2 숫자 (analysis_notes.md 3단계 발견 3 / 5단계 이상 구간 표) ----
 check("finding 2 title", "Orders from SP sellers arrive late more often — but not because SP sellers ship out later" in ov)
-for s in ["9.67% vs 5.84%", "4.87% vs 5.36%", "27.81 vs 29.14 days", "15 normal months", "hypothesis"]:
+for s in ["SP sellers=9.67%", "non-SP sellers=5.84%", "4.87% vs 5.36%", "27.81 vs 29.14 days", "15 normal months", "hypothesis"]:
     check(f"overview contains '{s}'", s in ov)
 # 다른 발견도 그대로인지
 for s in ["12.43%", "25.48%", "56.73%", "6.80%", "36.88%", "48.48%", "2.77x", "15.14%", "6.45%", "54.24%", "17.51%"]:

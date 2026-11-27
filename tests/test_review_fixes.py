@@ -60,5 +60,22 @@ mo.button_group[0].set_value("black_friday_2017").run()
 check("monthly: deltas vs 15 normal months", "versus the 15 normal months" in txt(mo))
 bt = txt(AppTest.from_file(V + "backtest.py", default_timeout=60).run())
 check("backtest: 'Same 337 sellers'", "Same 337 sellers" in bt)
+# ---- 2026-11-27: 긴 지표 값을 두 지표로 분리, Overview 하단 제작자 링크 ----
+ov_at = AppTest.from_file(V + "overview.py", default_timeout=60).run()
+ov_metrics = {m.label: m.value for m in ov_at.metric}
+check("overview: finding 2 split into SP / non-SP metrics",
+      ov_metrics.get("SP sellers") == "9.67%" and ov_metrics.get("non-SP sellers") == "5.84%")
+dl_metrics = {m.label: m.value for m in AppTest.from_file(V + "delay.py", default_timeout=60).run().metric}
+check("delay: cross-state split into SP / non-SP metrics",
+      dl_metrics.get("SP sellers") == "9.67%" and dl_metrics.get("non-SP sellers") == "5.84%")
+for page, at_ in [("overview", ov_at)] + [(p, AppTest.from_file(V + f"{p}.py", default_timeout=60).run())
+                                          for p in ["monthly", "concentration", "delay", "backtest"]]:
+    long_vals = [f"{m.label}={m.value}" for m in at_.metric if len(str(m.value)) > 12 or " vs " in str(m.value)]
+    check(f"{page}: no long metric values {long_vals}", not long_vals)
+footer = ov_at.caption[-1].value
+check("overview: footer 'Built by Jaehee Cho · GitHub · LinkedIn'",
+      footer.startswith("Built by Jaehee Cho · [GitHub](https://github.com/jaehee-cho-0121/olist-seller-quality-monitoring)")
+      and "[LinkedIn](https://www.linkedin.com/in/jaehee-cho-j0y)" in footer)
+
 print("\nTOTAL FAILS:", len(fails))
 sys.exit(1 if fails else 0)

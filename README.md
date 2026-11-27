@@ -4,7 +4,8 @@ SQL analysis of ~99k Brazilian marketplace orders to find where late deliveries,
 
 Built with AI pair-programming (Claude Code). All analytical decisions — data treatments, metric definitions, backtest design, thresholds — were made and reviewed by me; see the [decision log](#method).
 
-**Dashboard:** _link to be added_
+**Dashboard:** https://olist-seller-quality.streamlit.app
+(free hosting: if the app has been idle, the first load can take about 30 seconds to wake up)
 
 ## Key findings
 

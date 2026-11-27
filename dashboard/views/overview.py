@@ -47,8 +47,11 @@ with c1:
     )
 with c2:
     st.markdown("**2. Orders from SP sellers arrive late more often — but not because SP sellers ship out later**")
-    st.metric("Customer late rate, cross-state orders: SP vs non-SP sellers",
-              f"{sp_o['late_rate_pct']:.2f}% vs {ns_o['late_rate_pct']:.2f}%")
+    # 값이 길면 좁은 화면에서 잘리므로 SP / 비SP 를 지표 두 개로 나눈다
+    st.caption("Customer late rate, cross-state orders")
+    m_sp, m_ns = st.columns(2)
+    m_sp.metric("SP sellers", f"{sp_o['late_rate_pct']:.2f}%")
+    m_ns.metric("non-SP sellers", f"{ns_o['late_rate_pct']:.2f}%")
     st.caption(
         f"Measured at the customer (delivered after the estimated date), cross-state orders only. "
         f"Seller ship-out late rate over the {normal['n_months']} normal months is actually lower for SP sellers "
@@ -101,3 +104,10 @@ with st.expander("Limitations"):
 - Backtest evaluation covers only sellers with at least 10 orders in the earlier period and at least 10 ship-out-eligible orders in the later period ({main['n_evaluated']} sellers in the test pair).
 """
     )
+
+st.divider()
+st.caption(
+    "Built by Jaehee Cho · "
+    "[GitHub](https://github.com/jaehee-cho-0121/olist-seller-quality-monitoring) · "
+    "[LinkedIn](https://www.linkedin.com/in/jaehee-cho-j0y)"
+)
