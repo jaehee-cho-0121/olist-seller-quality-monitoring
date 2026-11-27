@@ -49,6 +49,9 @@ SQLite + plain SQL (window functions, CTEs, views). Python is used only to load 
 
 ## Data & license
 
+**Code: MIT. Data-derived outputs: CC BY-NC-SA 4.0.**
+
+- Code (`sql/`, `scripts/`, `dashboard/`, `tests/`, `streamlit_app.py`) is licensed under the [MIT License](LICENSE).
 - Source: [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (Kaggle), licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 - The raw CSVs and the SQLite database are **not** included in this repository. Download them from Kaggle (see [How to run](#how-to-run)).
 - `outputs/` contains only aggregated query results derived from the dataset. They are shared under the same license (CC BY-NC-SA 4.0), for non-commercial use with attribution to Olist.
